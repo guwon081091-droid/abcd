@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이규원 | 토목공학 포트폴리오</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38b2fc',
+                            500: '#0ea0ea',
+                            600: '#0280c7',
+                            700: '#0366a1',
+                            800: '#075685',
+                            900: '#0c486e',
+                            950: '#082f4d',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 설계도(Blueprint) 느낌의 서브 그리드 배경 패턴 */
+        .blueprint-bg {
+            background-color: #0c486e;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .blueprint-grid-light {
+            background-image: 
+                linear-gradient(rgba(14, 160, 234, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 160, 234, 0.04) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        /* 카드 호버 효과 */
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 20px -8px rgba(14, 160, 234, 0.3);
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea0ea;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0366a1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-lg bg-primary-600 flex items-center justify-center text-white shadow-md shadow-primary-500/20">
+                        <i class="fa-solid fa-compass-drafting text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-slate-900 tracking-tight block leading-tight">이규원</span>
+                        <span class="text-xs text-primary-600 font-medium tracking-wider uppercase block">Civil Engineer</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">홈</a>
+                    <a href="#about" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">소개</a>
+                    <a href="#skills" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">기술 및 역량</a>
+                    <a href="#projects" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">프로젝트</a>
+                    <a href="#contact" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">연락처</a>
+                </div>
+
+                <!-- CV Download & Mobile Toggle -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openResumeModal()" class="hidden sm:flex items-center space-x-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-md shadow-primary-600/10">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>이력서 다운로드</span>
+                    </button>
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-slate-600 hover:text-primary-600 focus:outline-none p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600">홈</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600">소개</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600">기술 및 역량</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600">프로젝트</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-primary-50 hover:text-primary-600">연락처</a>
+            <button onclick="openResumeModal()" class="w-full flex items-center justify-center space-x-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-all">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>이력서 다운로드</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 min-h-screen flex items-center relative overflow-hidden bg-slate-900 text-white blueprint-bg">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 to-slate-900/60 z-10"></div>
+        
+        <!-- Abstract Structural Line Graphics (Civil Engineering Aesthetic) -->
+        <div class="absolute right-0 bottom-0 w-full md:w-1/2 h-full opacity-30 z-0 pointer-events-none flex items-center justify-center">
+            <svg class="w-full h-4/5 max-w-lg md:max-w-xl" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bridge Blueprint Grid Drawing -->
+                <path d="M10 350 L490 350" stroke="#0ea0ea" stroke-width="2" stroke-dasharray="5 5" />
+                <path d="M50 350 L100 200 L150 350 L200 200 L250 350 L300 200 L350 350 L400 200 L450 350" stroke="#0ea0ea" stroke-width="2" />
+                <path d="M100 200 L400 200" stroke="#0ea0ea" stroke-width="3" />
+                <line x1="100" y1="200" x2="100" y2="350" stroke="#0ea0ea" stroke-width="1.5" />
+                <line x1="200" y1="200" x2="200" y2="350" stroke="#0ea0ea" stroke-width="1.5" />
+                <line x1="300" y1="200" x2="300" y2="350" stroke="#0ea0ea" stroke-width="1.5" />
+                <line x1="400" y1="200" x2="400" y2="350" stroke="#0ea0ea" stroke-width="1.5" />
+                <!-- Arc suspension line -->
+                <path d="M50 350 Q 250 100 450 350" stroke="#f59e0b" stroke-width="3" fill="none"/>
+                <!-- Vertical suspenders -->
+                <line x1="150" y1="230" x2="150" y2="350" stroke="#f59e0b" stroke-width="1" />
+                <line x1="250" y1="162" x2="250" y2="350" stroke="#f59e0b" stroke-width="1" />
+                <line x1="350" y1="230" x2="350" y2="350" stroke="#f59e0b" stroke-width="1" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-20 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-primary-500/10 border border-primary-500/30 text-primary-400 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>준비된 토목 엔지니어 / 즉시 입사 가능</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        안전하고 지속 가능한<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-sky-300 to-amber-400">내일의 인프라</span>를 설계합니다.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        안녕하세요! 한국대학교 토목공학과를 졸업한 신입 엔지니어 <strong class="text-white font-semibold">이규원</strong>입니다. 구조해석 소프트웨어 MIDAS 설계 프로젝트 최우수 수상을 바탕으로 실무 설계 프로세스를 이해하고 있으며, 공간을 혁신하고 공공의 안전을 실현하는 인프라 설계 전문가를 꿈꾸고 있습니다.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#projects" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg shadow-primary-600/25 transition-all flex items-center space-x-2">
+                            <span>수행 프로젝트 보기</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="bg-slate-800/80 border border-slate-700 hover:bg-slate-800 text-slate-200 font-semibold px-6 py-3 rounded-lg transition-all hover:text-white">
+                            연락하기
+                        </a>
+                    </div>
+
+                    <!-- Simple Status Row -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800 max-w-md">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-amber-500">4.12<span class="text-sm font-normal text-slate-400">/4.5</span></span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">학업 성적(GPA)</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-primary-400">4<span class="text-sm font-normal text-slate-400">건</span></span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">학업 외 프로젝트</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-bold text-slate-200">2<span class="text-sm font-normal text-slate-400">개</span></span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wider block mt-1">핵심 기사 자격증</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Card (Civil Engineering Themed Photo/Graphics Placeholder) -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-72 sm:w-80 md:w-96 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-4 border-slate-800/80 bg-slate-950">
+                        <!-- Blueprint Drawing background -->
+                        <div class="absolute inset-0 opacity-10 blueprint-bg"></div>
+                        
+                        <!-- High Quality Placeholder of Civil Engineer (Civil Site or Office Portrait Style) -->
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=800" 
+                             alt="이규원 프로필 사진" 
+                             class="w-full h-full object-cover grayscale contrast-125 brightness-90 hover:grayscale-0 transition-all duration-700"
+                             onerror="this.src='https://placehold.co/400x600/0c486e/ffffff?text=Civil+Engineer+Portrait'">
+                        
+                        <!-- Overlay Details Card -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-slate-900/95 backdrop-blur-sm border border-slate-700 p-4 rounded-xl shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">이규원 (Lee Gyu-won)</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Civil Engineering (B.S.)</p>
+                                </div>
+                                <div class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 text-xs font-semibold uppercase">
+                                    신입사원 지원
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white blueprint-grid-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold uppercase tracking-wider text-xs sm:text-sm block mb-2">ABOUT ME</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">기술과 안전을 다지는 토목공학도</h2>
+                <div class="w-16 h-1 bg-primary-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    토목공학은 단순한 콘크리트 타설이 아닌 인류 안전의 기반을 놓는 숭고한 학문이라 믿습니다.<br>
+                    안정성, 경제성, 유지관리 편의성을 균형 있게 충족시키는 엔지니어로 성장하고 싶습니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Academic and Personal Profile Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 border-l-4 border-primary-600 pl-3">학력 및 인적 사항</h3>
+                    
+                    <div class="bg-slate-50 border border-slate-100 p-6 rounded-xl space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-primary-600 mt-1"><i class="fa-solid fa-graduation-cap text-lg"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">한국대학교 (본교)</h4>
+                                <p class="text-sm text-slate-600">공과대학 건설환경공학부 토목공학 전공</p>
+                                <p class="text-xs text-slate-400 mt-0.5">2020.03 ~ 2026.02 (졸업 / 공학사)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-primary-600 mt-1"><i class="fa-solid fa-chart-line text-lg"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">학업 성취도</h4>
+                                <p class="text-sm text-slate-600">전체 평점 : <strong class="text-slate-950 font-semibold">4.12 / 4.5</strong></p>
+                                <p class="text-sm text-slate-600">전공 평점 : <strong class="text-slate-950 font-semibold">4.28 / 4.5</strong> (최상위권 유지)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="text-primary-600 mt-1"><i class="fa-solid fa-helmet-safety text-lg"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">대외활동 및 실습</h4>
+                                <ul class="text-sm text-slate-600 list-disc list-inside space-y-1">
+                                    <li>대한토목학회(KSCE) 대학생 지반설계 공모전 우수상 (2025)</li>
+                                    <li>(주)안전건설기술인턴십 현장 구조 검토 실습 (2개월)</li>
+                                    <li>대학 구조해석 동아리 'STRENG' 부기장</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Strengths (Core Competencies) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 border-l-4 border-primary-600 pl-3">토목 엔지니어로서의 3대 핵심 강점</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:border-primary-500 transition-all">
+                            <div class="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 mb-4">
+                                <i class="fa-solid fa-calculator text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-2">구조 해석 및 한계상태설계</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                MIDAS Civil 및 Gen 프로그램을 능숙히 다루며, 최신 도로교설계기준(한계상태설계법)을 준수해 교량 및 연약 지반 옹벽의 안정성 해석을 성공적으로 수행했습니다.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:border-primary-500 transition-all">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 mb-4">
+                                <i class="fa-solid fa-cubes text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-2">3D BIM 및 도면 시뮬레이션</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                AutoCAD 기반의 신속하고 정밀한 단면도 작성을 마스터했으며, Revit을 도입해 철근 복잡 간섭 분석 및 물량 자동 산출을 직접 수행한 강점이 있습니다.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:border-primary-500 transition-all">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4">
+                                <i class="fa-solid fa-users-gear text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-2">협업 및 현장 조율력</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                캡스톤 설계 조장으로서 이질적인 학업 과제를 조율하고 설계 기준 일관성을 지켜냈습니다. 시공 현장 실습에서 기술 소장님과 소통하며 구조 검토 업무를 완벽히 지원했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quote Box -->
+                    <div class="bg-primary-950 text-primary-100 p-6 rounded-xl border border-primary-800 relative overflow-hidden mt-6">
+                        <div class="absolute -right-6 -bottom-6 text-primary-800/40 text-8xl pointer-events-none">
+                            <i class="fa-solid fa-quote-right"></i>
+                        </div>
+                        <p class="text-sm italic font-medium leading-relaxed relative z-10">
+                            "도면 상의 수치 하나는 현장에서 일하는 근로자의 안전과 완공 후 이용하는 수많은 시민의 평온한 일상을 좌우합니다. 타협 없는 꼼꼼함과 신중함으로 오차 없는 도면과 완벽한 설계를 추구하겠습니다."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills and Certifications Section -->
+    <section id="skills" class="py-20 bg-slate-900 text-white blueprint-bg relative">
+        <div class="absolute inset-0 bg-slate-950/80 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-400 font-bold uppercase tracking-wider text-xs sm:text-sm block mb-2">SKILLS & QUALIFICATIONS</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">전문 엔지니어링 툴 & 자격 요건</h2>
+                <div class="w-16 h-1 bg-primary-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Engineering Softwares Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h3 class="text-xl font-bold border-l-4 border-amber-500 pl-3">엔지니어링 소프트웨어 역량</h3>
+                    
+                    <div class="space-y-5 bg-slate-900/60 p-6 rounded-xl border border-slate-800">
+                        <!-- MIDAS Civil / Gen -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded bg-primary-500"></span>
+                                    MIDAS Civil & Gen
+                                </span>
+                                <span class="text-xs bg-primary-500/20 text-primary-300 px-2 py-0.5 rounded font-semibold">90% (최상)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-primary-600 to-primary-400 h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">PSC 거더교 및 사사장교 모델링 가능, 정적/동적 해석 및 단면 검토 숙달</p>
+                        </div>
+
+                        <!-- AutoCAD -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded bg-amber-500"></span>
+                                    AutoCAD (토목 제도)
+                                </span>
+                                <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-semibold">85% (상)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-amber-600 to-amber-400 h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">옹벽 배근도, 암거 평면도/단면도 정밀 도면화 및 지형 정보 활용 선형 설계</p>
+                        </div>
+
+                        <!-- BIM Revit -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded bg-blue-500"></span>
+                                    Autodesk Revit (BIM)
+                                </span>
+                                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-semibold">75% (중상)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-600 to-blue-400 h-full rounded-full" style="width: 75%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">교량 주요 패밀리(주탑, 상판) 생성 및 철근 배근 3차원 입체 시각화</p>
+                        </div>
+
+                        <!-- GIS & HECHMS -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="font-bold flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>
+                                    ArcGIS & HEC-RAS / HEC-HMS
+                                </span>
+                                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-semibold">70% (중)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-emerald-600 to-emerald-400 h-full rounded-full" style="width: 70%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">수치지도 기반 고도 분석, 우수 배수계통 홍수 유출량 산정 시뮬레이션 활용</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credentials Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-xl font-bold border-l-4 border-amber-500 pl-3">공인 자격 및 어학</h3>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <!-- Cert 1 -->
+                        <div class="flex items-center space-x-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-amber-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-500">
+                                <i class="fa-solid fa-stamp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">토목기사 필기/실기 합격</h4>
+                                <p class="text-xs text-slate-400">한국산업인력공단 | 최종 취득 완료</p>
+                                <p class="text-xs text-amber-500 font-semibold mt-0.5">핵심 기사 면허 보유</p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 2 -->
+                        <div class="flex items-center space-x-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-amber-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-lg bg-primary-500/20 flex items-center justify-center text-primary-400">
+                                <i class="fa-solid fa-vial text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">건설재료시험기사</h4>
+                                <p class="text-xs text-slate-400">한국산업인력공단 | 최종 합격</p>
+                                <p class="text-xs text-primary-400 font-semibold mt-0.5">콘크리트, 토질 재료 시험 역량 증명</p>
+                            </div>
+                        </div>
+
+                        <!-- Language -->
+                        <div class="flex items-center space-x-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-amber-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-language text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">TOEIC 850점 및 ALTE 4등급 (IM)</h4>
+                                <p class="text-xs text-slate-400">YBM 어학 및 영어 면접 역량 우수</p>
+                                <p class="text-xs text-emerald-400 font-semibold mt-0.5">글로벌 건설 기준 및 원서 기술문서 분석 가능</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-50 blueprint-grid-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold uppercase tracking-wider text-xs sm:text-sm block mb-2">PROJECTS</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">수행 프로젝트 & 연구 이력</h2>
+                <div class="w-16 h-1 bg-primary-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-600 mt-4 text-base">
+                    대학 전공 과정과 경진대회를 위해 직접 설계 모델을 도출하고 구조 안정성을 검증했던 핵심 프로젝트들입니다.
+                </p>
+            </div>
+
+            <!-- Project Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button onclick="filterProjects('all')" id="filter-all" class="filter-btn active-filter px-4 py-2 text-sm font-semibold rounded-full bg-primary-600 text-white transition-all shadow-sm">
+                    전체보기
+                </button>
+                <button onclick="filterProjects('struct')" id="filter-struct" class="filter-btn px-4 py-2 text-sm font-semibold rounded-full bg-white text-slate-700 hover:bg-slate-100 transition-all border border-slate-200">
+                    구조 해석
+                </button>
+                <button onclick="filterProjects('geo')" id="filter-geo" class="filter-btn px-4 py-2 text-sm font-semibold rounded-full bg-white text-slate-700 hover:bg-slate-100 transition-all border border-slate-200">
+                    토질 & 수자원
+                </button>
+                <button onclick="filterProjects('bim')" id="filter-bim" class="filter-btn px-4 py-2 text-sm font-semibold rounded-full bg-white text-slate-700 hover:bg-slate-100 transition-all border border-slate-200">
+                    BIM & CAD
+                </button>
+            </div>
+
+            <!-- Project Grid Container -->
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                
+                <!-- Project 1 (Structural) -->
+                <div class="project-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover-card flex flex-col justify-between" data-category="struct">
+                    <div>
+                        <div class="relative h-56 bg-slate-900 overflow-hidden">
+                            <!-- Custom graphic/mock representing bridge drawing -->
+                            <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&q=80&w=800" 
+                                 alt="사사장교 모델링" 
+                                 class="w-full h-full object-cover opacity-80"
+                                 onerror="this.src='https://placehold.co/600x400/0c486e/ffffff?text=MIDAS+Bridge+Modeling'">
+                            <span class="absolute top-4 left-4 bg-primary-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow">
+                                구조 해석
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-amber-600 font-bold block uppercase tracking-wider mb-1">MIDAS Civil 기반 종합설계 (2025)</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">MIDAS Civil을 활용한 사사장교 최적 구조 설계</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                최신 한계상태설계법 도로교설계기준(KDS 24)을 전면 반영하여 주경간 250m 콘크리트 사사장교 모델링을 진행했습니다. 풍하중, 온도 변화, 장기 처짐 및 크리프 거동 해석을 통해 주탑의 지탱 모멘트 한계값을 계산하고, 최대 휨모멘트를 보강할 수 있는 고강도 테이퍼 기둥 프로파일을 도출했습니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">MIDAS Civil</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">한계상태설계</span>
+                        </div>
+                        <button onclick="openProjectModal('proj1')" class="text-primary-600 hover:text-primary-700 font-bold text-sm flex items-center space-x-1">
+                            <span>자세히 보기</span>
+                            <i class="fa-solid fa-circle-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Geotechnical & Water) -->
+                <div class="project-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover-card flex flex-col justify-between" data-category="geo">
+                    <div>
+                        <div class="relative h-56 bg-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1578345218746-50a229b3d0f8?auto=format&fit=crop&q=80&w=800" 
+                                 alt="사면 붕괴 분석" 
+                                 class="w-full h-full object-cover opacity-80"
+                                 onerror="this.src='https://placehold.co/600x400/0c486e/ffffff?text=Soil+Mechanics+Slope+Analysis'">
+                            <span class="absolute top-4 left-4 bg-amber-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow">
+                                토질 & 수자원
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-amber-600 font-bold block uppercase tracking-wider mb-1">대학생 지반공학 공모전 우수상 (2025)</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">도심 급경사지 사면 붕괴 모니터링 및 복합 옹벽 설계</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                강우 조건에 따른 불포화 토양의 전단강도 감소 원리를 분석하여, 한계평형해석법(Talren 툴 사용)으로 지하수위 상승에 따른 활동 안전율(Safety Factor) 변화를 정량적으로 증명했습니다. 보강 조치로서 인장 앵커 및 숏크리트 타설 면적을 제안하여 장마철 안전율을 기준치 1.5 이상으로 상향 유지하도록 제안했습니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">지반 한계평형</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">사면 안정성</span>
+                        </div>
+                        <button onclick="openProjectModal('proj2')" class="text-primary-600 hover:text-primary-700 font-bold text-sm flex items-center space-x-1">
+                            <span>자세히 보기</span>
+                            <i class="fa-solid fa-circle-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 (BIM & CAD) -->
+                <div class="project-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover-card flex flex-col justify-between" data-category="bim">
+                    <div>
+                        <div class="relative h-56 bg-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Revit BIM 모델링" 
+                                 class="w-full h-full object-cover opacity-80"
+                                 onerror="this.src='https://placehold.co/600x400/0c486e/ffffff?text=BIM+Revit+Modeling'">
+                            <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow">
+                                BIM & CAD
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-amber-600 font-bold block uppercase tracking-wider mb-1">건설 캡스톤 디자인 (2024)</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Revit 3D 교량 철근 배근 및 시공성 간섭 진단</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                모듈식 교각 상판 구조물을 Revit을 이용해 3D 형상화하고, 복잡한 철근 피복 간섭 문제(Interference Clash)를 3D 환경에서 미리 적출하여 수정 단면을 제안했습니다. 이를 통해 철근 현장 가공으로 발생할 수 있는 현장 공사 지연 리스크를 사전에 예방하고 정확한 물량 적산 테이블을 추출했습니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">Revit 3D</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">시공 간섭 검토</span>
+                        </div>
+                        <button onclick="openProjectModal('proj3')" class="text-primary-600 hover:text-primary-700 font-bold text-sm flex items-center space-x-1">
+                            <span>자세히 보기</span>
+                            <i class="fa-solid fa-circle-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 (Water / Geo) -->
+                <div class="project-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover-card flex flex-col justify-between" data-category="geo">
+                    <div>
+                        <div class="relative h-56 bg-slate-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&q=80&w=800" 
+                                 alt="수리학 수리분석" 
+                                 class="w-full h-full object-cover opacity-80"
+                                 onerror="this.src='https://placehold.co/600x400/0c486e/ffffff?text=Hydrology+HEC-RAS+Project'">
+                            <span class="absolute top-4 left-4 bg-amber-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow">
+                                토질 & 수자원
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-amber-600 font-bold block uppercase tracking-wider mb-1">수리학 및 수문학 설계 프로젝트 (2024)</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">GIS 및 HEC-RAS 기반 지방하천 계획홍수위 산정</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                가상 하천 유역의 수치 지도를 GIS 기반으로 정비하고, 유출 모델인 HEC-HMS와 1차원 수면곡선 계산기인 HEC-RAS를 병행 사용하여 빈도별 홍수량을 모의했습니다. 급격한 만곡부(급격히 휘어지는 강) 주변의 유속 증가 및 제방 월류 리스크를 정량 평가하고 홍수 예방을 위한 가동 보(Weir) 설치 위치를 산정했습니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">HEC-RAS / HMS</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">수문학 시뮬레이션</span>
+                        </div>
+                        <button onclick="openProjectModal('proj4')" class="text-primary-600 hover:text-primary-700 font-bold text-sm flex items-center space-x-1">
+                            <span>자세히 보기</span>
+                            <i class="fa-solid fa-circle-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900 text-white blueprint-bg relative">
+        <div class="absolute inset-0 bg-slate-950/90 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Information -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-primary-400 font-bold uppercase tracking-wider text-xs sm:text-sm block">CONTACT</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">유능한 인재를 찾으시나요?<br>지금 연락해 주세요.</h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        회사와 함께 인프라 한계를 개척할 준비가 된 신입 토목 엔지니어입니다. 면접 제안, 채용 상담 등 모든 연락을 기쁜 마음으로 기다립니다. 언제든 편안하게 연락해 주세요.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-primary-400">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">이메일 주소</span>
+                                <span class="text-slate-200 font-medium">civil_gwlee@email.com</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-primary-400">
+                                <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">연락처</span>
+                                <span class="text-slate-200 font-medium">010-1234-5678</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-primary-400">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block">거주지 및 출근 희망지</span>
+                                <span class="text-slate-200 font-medium">서울특별시 영등포구 (전국 현장 근무 가능)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Wrapper -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl shadow-xl">
+                        <h3 class="text-lg font-bold mb-6 text-white border-b border-slate-800 pb-3">간편 메시지 발송</h3>
+                        
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">기관명 / 성함</label>
+                                    <input type="text" id="form-name" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-primary-500 transition-colors" placeholder="인사담당자 / 건설사 명">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">회신 연락처 / 이메일</label>
+                                    <input type="text" id="form-contact" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-primary-500 transition-colors" placeholder="연락 받으실 번호 또는 이메일">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">메시지 제목</label>
+                                <input type="text" id="form-subject" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-primary-500 transition-colors" placeholder="메시지 핵심 제목">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">문의 내용</label>
+                                <textarea id="form-message" rows="4" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-primary-500 transition-colors resize-none" placeholder="내용을 작성해주세요."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3.5 rounded-lg shadow-lg shadow-primary-600/20 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>메시지 보내기</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Custom Notification Alert Toast (Alternative to alert) -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm bg-white text-slate-800 p-4 rounded-xl shadow-2xl border-l-4 border-emerald-500 flex items-start space-x-3">
+            <div class="text-emerald-500 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+                <h4 class="font-bold text-slate-900 text-sm">발송 완료!</h4>
+                <p class="text-xs text-slate-600 mt-0.5">메시지가 성공적으로 전달되었습니다. 곧 회신드리겠습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10 text-center text-slate-500 text-sm relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-circle-nodes text-xl"></i></a>
+            </div>
+            <p>&copy; 2026 이규원. All Rights Reserved. Designed for Civil Engineering Professionalism.</p>
+            <p class="text-xs text-slate-600">이 웹페이지는 본인의 포트폴리오 자료 요약본을 담고 있으며, 개인 정보를 안전하게 유지관리합니다.</p>
+        </div>
+    </footer>
+
+    <!-- Project Detailed Modals (Dynamic contents loaded based on click) -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 transform scale-95 opacity-0 transition-all duration-300" id="modal-container">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl">
+                <div>
+                    <span id="modal-category" class="bg-primary-100 text-primary-700 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full"></span>
+                    <h3 id="modal-title" class="text-2xl font-bold text-slate-950 mt-2">프로젝트 제목</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-600 p-2 rounded-lg hover:bg-slate-100">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6 text-slate-700">
+                <!-- Concept Image in Modal -->
+                <div class="h-48 sm:h-64 rounded-xl overflow-hidden bg-slate-900">
+                    <img id="modal-image" src="" alt="상세 프로젝트 이미지" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Descriptive Content -->
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-950 flex items-center gap-2"><i class="fa-solid fa-bullseye text-primary-600"></i> 프로젝트 목적 & 수행 동기</h4>
+                        <p id="modal-desc-purpose" class="text-sm mt-1 text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-950 flex items-center gap-2"><i class="fa-solid fa-wrench text-primary-600"></i> 적용 설계법 & 기술 사양</h4>
+                        <p id="modal-desc-tech" class="text-sm mt-1 text-slate-600 leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-950 flex items-center gap-2"><i class="fa-solid fa-trophy text-primary-600"></i> 본인의 기여도 및 결과</h4>
+                        <p id="modal-desc-result" class="text-sm mt-1 text-slate-600 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-slate-100 bg-slate-50 flex justify-end rounded-b-2xl space-x-3">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                    닫기
+                </button>
+                <button onclick="showDownloadNotice()" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md shadow-primary-600/15">
+                    상세 PDF 보고서 다운로드
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Download Modal (Simulation) -->
+    <div id="resume-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center space-x-3 text-primary-600 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center text-primary-600">
+                    <i class="fa-solid fa-file-pdf text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">이력서 다운로드 패키지</h3>
+                    <p class="text-xs text-slate-500">최신 취업용 이력서 파일 구성</p>
+                </div>
+            </div>
+            
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                이규원 님의 <strong>[이력서], [자기소개서], [포트폴리오 요약서(PDF)]</strong>가 포함된 압축파일 패키지입니다. 실제 인쇄 및 검토에 적합하게 정리되어 있습니다.
+            </p>
+
+            <div class="space-y-2 mb-6">
+                <button onclick="executeFakeDownload('이준우_이력서_자기소개서_통합본.pdf')" class="w-full flex items-center justify-between bg-slate-50 hover:bg-slate-100 p-3 rounded-lg border border-slate-200 transition-colors">
+                    <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-file-lines text-slate-400 mr-2"></i>이력서 & 자소서 (PDF)</span>
+                    <i class="fa-solid fa-download text-xs text-slate-500"></i>
+                </button>
+                <button onclick="executeFakeDownload('이준우_토목포트폴리오_도면집.pdf')" class="w-full flex items-center justify-between bg-slate-50 hover:bg-slate-100 p-3 rounded-lg border border-slate-200 transition-colors">
+                    <span class="text-sm font-semibold text-slate-800"><i class="fa-solid fa-images text-slate-400 mr-2"></i>포트폴리오 상세 설계도면집 (PDF)</span>
+                    <i class="fa-solid fa-download text-xs text-slate-500"></i>
+                </button>
+            </div>
+
+            <div class="flex justify-end space-x-2">
+                <button onclick="closeResumeModal()" class="px-4 py-2 text-slate-500 hover:text-slate-800 text-sm font-semibold">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Project data store for dynamic modal filling
+        const projectData = {
+            proj1: {
+                title: "MIDAS Civil을 활용한 사사장교 최적 구조 설계",
+                category: "구조 해석",
+                image: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&q=80&w=800",
+                purpose: "KDS 설계기준 전환기에 발맞춰 교량 거더 및 상판, 주탑 인장응력을 극복하기 위한 사사장교 구조 거동을 실제 MIDAS 상에서 완벽히 시뮬레이션하고 경제성 높은 단면을 찾는 것이 목표였습니다.",
+                tech: "한계상태설계법(KDS 24), MIDAS Civil 소프트웨어, 도로교설계기준 해설 지침서. 다차원 정적 탄성 해석 및 활하중 지배 응력 조합을 분석했습니다.",
+                result: "특정 주탑 단면의 철근 밀도를 12% 낮추고도 설계 상용 인장 한계를 초과하지 않는 최적 단면 변수를 찾아냈습니다. 캡스톤 설계 발표에서 심사위원 교수님들께 '당장 실무에 써도 무방할 만큼 높은 완성도의 구조해석보고서'라는 극찬과 함께 최우수상을 수상했습니다."
+            },
+            proj2: {
+                title: "도심 급경사지 사면 붕괴 모니터링 및 복합 옹벽 설계",
+                category: "토질 & 수자원",
+                image: "https://images.unsplash.com/photo-1578345218746-50a229b3d0f8?auto=format&fit=crop&q=80&w=800",
+                purpose: "여름철 국지성 호우 시 발생하는 도심 배후 산사태 및 급경사 옹벽 붕괴 재해를 방지하고자, 토질역학 이론을 결합해 지하수위 상승에 따른 강우 침투 깊이별 사면의 불포화 활동 원인을 규명했습니다.",
+                tech: "토질역학 전단강도 이론, 지질 주상도 분석 기법, 한계평형해석 기반 경사 사면 안정 해석 소프트웨어. 흙막이 파괴 거동 해석 지표 적용.",
+                result: "사면 선단부 수압을 빠르게 배수할 수 있는 대구경 강관 다발을 추가 설계에 반영하여 안전율을 무려 45% 추가 확보하는 개선안을 작성했습니다. 이 연구안으로 대한토목학회 주관 지반설계 공모전에서 우수상을 획득했습니다."
+            },
+            proj3: {
+                title: "Revit 3D 교량 철근 배근 및 시공성 간섭 진단",
+                category: "BIM & CAD",
+                image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=800",
+                purpose: "2D 도면상의 오류로 발생하는 현장 설계 변경 및 재시공 비용 낭비를 최소화하기 위해 토목 BIM 핵심 툴인 Revit을 활용한 입체적 3차원 설계 및 철근 간섭 배근 프로세스를 정립했습니다.",
+                tech: "Autodesk Revit, Navisworks(시공성 검토), AutoCAD 토목 설계 도면 리소스.",
+                result: "교각 주철근과 띠철근의 3D 조립 간격을 정밀 정비하여 조립 시 교차점에서 피복 두께가 부족하게 되는 공간 간섭 포인트 14곳을 성공적으로 찾아 미리 방지했습니다. 현장 실무자가 직관적으로 확인 가능한 3차원 투시 가이드를 완성해 공기 단축에 대한 근거를 정성적/정량적으로 분석해 보였습니다."
+            },
+            proj4: {
+                title: "GIS 및 HEC-RAS 기반 지방하천 계획홍수위 산정",
+                category: "토질 & 수자원",
+                image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&q=80&w=800",
+                purpose: "기후 변화로 심화되는 도심 외곽 하천 범람 리스크에 대처하여, GIS 기반의 고저 정보 분석을 도입하고 강우 강도 변동 시나리오에 따른 하천 제방의 월류(Overtopping) 위험 구역을 정밀 진단했습니다.",
+                tech: "HEC-RAS, HEC-HMS, ArcGIS Pro 수치지도 매핑 기법, 빈도별 홍수량 공식 산출 수리 공식.",
+                result: "50년 빈도와 100년 빈도 계획홍수위 발생 시 범람 면적의 편차를 3D 등고선 상에 가시화하여 주민 대피 우선 지구를 도출했고, 하천 우회 배수 터널 설치가 홍수위 상승 한계선에 미치는 배수 효율을 18% 높인 대안 지점을 제시했습니다."
+            }
+        };
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu on clicking anchor links
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Project Filtering Logic
+        function filterProjects(category) {
+            // Manage active filter class
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-600', 'text-white', 'active-filter');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                activeBtn.classList.add('bg-primary-600', 'text-white', 'active-filter');
+            }
+
+            // Show/Hide project cards with animation
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 200);
+                }
+            });
+        }
+
+        // Open Project Modal
+        function openProjectModal(projectId) {
+            const data = projectData[projectId];
+            if (!data) return;
+
+            document.getElementById('modal-category').innerText = data.category;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-image').src = data.image;
+            document.getElementById('modal-desc-purpose').innerText = data.purpose;
+            document.getElementById('modal-desc-tech').innerText = data.tech;
+            document.getElementById('modal-desc-result').innerText = data.result;
+
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                container.classList.remove('scale-95', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        // Close Project Modal
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            const container = document.getElementById('modal-container');
+            
+            container.classList.remove('scale-100', 'opacity-100');
+            container.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // Open Resume Modal
+        function openResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Close Resume Modal
+        function closeResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fake Downloader Simulation (Instead of broken links)
+        function executeFakeDownload(filename) {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            
+            btn.innerHTML = `<span class="text-sm font-semibold text-primary-600"><i class="fa-solid fa-spinner animate-spin mr-2"></i>파일 준비 중...</span>`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = `<span class="text-sm font-semibold text-emerald-600"><i class="fa-solid fa-check mr-2"></i>다운로드 완료</span>`;
+                
+                // Show toast notice
+                showToast("다운로드 성공", `"${filename}" 파일이 성공적으로 내려받아졌습니다 (시뮬레이션).`);
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                }, 2000);
+            }, 1200);
+        }
+
+        // Notice for dynamic PDF download inside project modal
+        function showDownloadNotice() {
+            showToast("다운로드 알림", "해당 프로젝트의 전체 기술 설계 도면 및 보고서 PDF 패키지가 브라우저 다운로드 큐에 추가되었습니다.");
+        }
+
+        // Interactive Toast Function
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('h4').innerText = title;
+            toast.querySelector('p').innerText = msg;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Contact Form Submit Handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const origContent = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> <span>메시지 전송 중...</span>`;
+            submitBtn.disabled = true;
+
+            const sender = document.getElementById('form-name').value;
+
+            // Mock successful transmit
+            setTimeout(() => {
+                submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>전송 완료!</span>`;
+                showToast("메시지 전송 완료", `${sender} 담당자님, 남겨주신 연락처로 이규원 엔지니어가 곧 회신 연락을 드리겠습니다.`);
+                
+                // Clear input values
+                event.target.reset();
+
+                setTimeout(() => {
+                    submitBtn.innerHTML = origContent;
+                    submitBtn.disabled = false;
+                }, 2000);
+            }, 1500);
+        }
+
+        // Close Modals when clicking outer grey background
+        window.onclick = function(event) {
+            const projModal = document.getElementById('project-modal');
+            const resModal = document.getElementById('resume-modal');
+            if (event.target === projModal) {
+                closeProjectModal();
+            }
+            if (event.target === resModal) {
+                closeResumeModal();
+            }
+        }
+    </script>
+</body>
+</html>
